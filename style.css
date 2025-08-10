@@ -1,0 +1,137 @@
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 20px;
+}
+
+/* Title */
+h1 {
+    margin-top: 10px;
+    font-size: 2.5rem;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    animation: fadeInDown 0.8s ease;
+}
+
+/* Sudoku Board */
+#sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(35px, 45px));
+    grid-template-rows: repeat(9, minmax(35px, 45px));
+    margin: 20px auto;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 5px;
+    animation: fadeInUp 0.8s ease;
+}
+
+/* Input Cells */
+input {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    outline: none;
+    transition: all 0.2s ease;
+    border-radius: 5px;
+}
+
+/* Cell Borders for Sudoku */
+input:nth-child(3n) {
+    border-right: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+input:nth-child(27n+1),
+input:nth-child(27n+2),
+input:nth-child(27n+3) {
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Cell Hover & Focus Animation */
+input:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+input:focus {
+    background: rgba(0, 255, 150, 0.2);
+    box-shadow: 0 0 10px rgba(0, 255, 150, 0.5);
+    transform: scale(1.05);
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #00ff99, #00ccff);
+    color: #1e1e2f;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.8);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Fade-In Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #sudoku-board {
+        grid-template-columns: repeat(9, 30px);
+        grid-template-rows: repeat(9, 30px);
+    }
+
+    input {
+        font-size: 1rem;
+    }
+}
